@@ -1,0 +1,334 @@
+/**
+ * Agent Replay - 动画系统
+ *
+ * 定义所有关键帧动画和动画工具类
+ * 与 Framer Motion 配合使用
+ */
+
+/* ==================== Agent 卡片动画 ==================== */
+
+/* Agent 出现动画 */
+@keyframes agentAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 工作状态脉冲动画 */
+@keyframes workingPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--status-working-glow);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+    transform: scale(1.02);
+  }
+}
+
+/* 完成状态庆祝动画 */
+@keyframes completionCelebration {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  75% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 状态切换动画 */
+@keyframes statusTransition {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 消息传递动画 ==================== */
+
+/* 消息粒子移动 */
+@keyframes messageMove {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* 消息路径绘制 */
+@keyframes pathDraw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* 消息到达高亮 */
+@keyframes messageArrive {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--agent-ui);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(99, 102, 241, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
+
+/* ==================== 播放控制动画 ==================== */
+
+/* 播放按钮点击反馈 */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 进度条填充动画 */
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* 进度条光晕 */
+@keyframes progressGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--primary);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary);
+  }
+}
+
+/* ==================== 事件面板动画 ==================== */
+
+/* 事件条目滑入 */
+@keyframes eventSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 事件条目高亮 */
+@keyframes eventHighlight {
+  0%, 100% {
+    background-color: var(--bg-elevated);
+  }
+  50% {
+    background-color: var(--primary-light);
+  }
+}
+
+/* ==================== 工具动画 ==================== */
+
+/* 淡入 */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 淡出 */
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 滑入上方 */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滑入下方 */
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 缩放进入 */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 弹性进入 */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==================== 加载动画 ==================== */
+
+/* 旋转加载 */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 点状加载 */
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 条形加载 */
+@keyframes barShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==================== 工具类 ==================== */
+
+/* 动画工具类 */
+.animate-agent-appear {
+  animation: agentAppear var(--duration-slow) var(--ease-out);
+}
+
+.animate-working-pulse {
+  animation: workingPulse var(--duration-pulse) ease-in-out infinite;
+}
+
+.animate-completion {
+  animation: completionCelebration var(--duration-normal) var(--ease-bounce);
+}
+
+.animate-message-move {
+  animation: messageMove var(--duration-message) var(--ease-in-out);
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--duration-fast) var(--ease-default);
+}
+
+.animate-slide-up {
+  animation: slideUp var(--duration-normal) var(--ease-out);
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--duration-normal) var(--ease-bounce);
+}
+
+.animate-bounce-in {
+  animation: bounceIn var(--duration-slow) var(--ease-bounce);
+}
+
+/* 延迟工具类 */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* 持续时间工具类 */
+.animate-duration-fast { animation-duration: var(--duration-fast); }
+.animate-duration-normal { animation-duration: var(--duration-normal); }
+.animate-duration-slow { animation-duration: var(--duration-slow); }

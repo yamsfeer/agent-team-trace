@@ -1,0 +1,455 @@
+/**
+ * Agent Replay - 组件样式
+ *
+ * 定义各 UI 组件的基础样式
+ * 与 Tailwind 配合使用，提供特定组件的定制样式
+ */
+
+/* ==================== AgentCard 组件 ==================== */
+
+.agent-card {
+  position: absolute;
+  width: 160px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  border: 2px solid transparent;
+  transition: all var(--duration-normal) var(--ease-default);
+  cursor: pointer;
+}
+
+.agent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Agent 卡片状态 */
+.agent-card.working {
+  border-color: var(--status-working-border);
+  animation: workingPulse var(--duration-pulse) ease-in-out infinite;
+}
+
+.agent-card.completed {
+  border-color: var(--status-completed-border);
+}
+
+.agent-card.error {
+  border-color: var(--status-error-border);
+}
+
+/* Agent 头部 */
+.agent-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Agent 头像 */
+.agent-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.agent-card__avatar.ui {
+  background: var(--agent-ui-gradient);
+}
+
+.agent-card__avatar.backend {
+  background: var(--agent-backend-gradient);
+}
+
+.agent-card__avatar.frontend {
+  background: var(--agent-frontend-gradient);
+}
+
+.agent-card__avatar.lead {
+  background: var(--agent-lead-gradient);
+}
+
+.agent-card__avatar.researcher {
+  background: var(--agent-researcher-gradient);
+}
+
+/* Agent 信息 */
+.agent-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.agent-card__name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-card__role {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Agent 状态 */
+.agent-card__status {
+  margin-top: 12px;
+  padding: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.agent-card__status.working {
+  color: var(--status-working-text);
+  background: var(--status-working-bg);
+}
+
+.agent-card__status.completed {
+  color: var(--status-completed-text);
+  background: var(--status-completed-bg);
+}
+
+.agent-card__status.error {
+  color: var(--status-error-text);
+  background: var(--status-error-bg);
+}
+
+/* ==================== MessageFlow 组件 ==================== */
+
+/* SVG 消息层 */
+.message-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* 消息路径 */
+.message-path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  animation: pathDraw var(--duration-message) var(--ease-out) forwards;
+}
+
+/* 消息粒子 */
+.message-particle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: white;
+  box-shadow: var(--shadow-md);
+  offset-rotate: 0deg;
+  animation: messageMove var(--duration-message) var(--ease-in-out) forwards;
+}
+
+/* 消息到达动画 */
+.agent-card.message-arriving {
+  animation: messageArrive var(--duration-normal) var(--ease-out);
+}
+
+/* ==================== TimelineControls 组件 ==================== */
+
+.timeline-controls {
+  background: var(--bg-secondary);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* 播放按钮 */
+.play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.play-btn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.play-btn:active {
+  animation: buttonPress var(--duration-fast) var(--ease-default);
+}
+
+/* 进度条 */
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress-bar:hover {
+  height: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--progress-gradient);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.progress-bar.playing .progress-fill {
+  animation: progressGlow 2s ease-in-out infinite;
+}
+
+/* 时间显示 */
+.time-display {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  min-width: 80px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 速度选择器 */
+.speed-select {
+  background: var(--bg-tertiary);
+  border: none;
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  transition: background var(--duration-fast) var(--ease-default);
+}
+
+.speed-select:hover {
+  background: var(--border-light);
+}
+
+.speed-select:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ==================== EventPanel 组件 ==================== */
+
+.event-panel {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-default);
+  padding: 16px 20px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+/* 自定义滚动条 */
+.event-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.event-panel::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+.event-panel::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: var(--radius-full);
+}
+
+.event-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--border-default);
+}
+
+/* 事件标题 */
+.event-panel__title {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 事件列表 */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 事件条目 */
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary);
+  animation: eventSlideIn var(--duration-normal) var(--ease-out);
+}
+
+.event-item.new {
+  animation: eventSlideIn var(--duration-normal) var(--ease-out),
+             eventHighlight 1s var(--ease-default);
+}
+
+.event-item:hover {
+  background: var(--bg-tertiary);
+}
+
+/* 事件时间 */
+.event-item__time {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  min-width: 60px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 事件内容 */
+.event-item__content {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.event-item__from {
+  color: var(--primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.event-item__arrow {
+  color: var(--text-tertiary);
+  margin: 0 4px;
+}
+
+/* ==================== Stats 组件 ==================== */
+
+.stats {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--bg-secondary);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-default);
+}
+
+.stats__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.stats__item:last-child {
+  margin-bottom: 0;
+}
+
+.stats__label {
+  color: var(--text-secondary);
+}
+
+.stats__value {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 响应式调整 ==================== */
+
+@media (max-width: 768px) {
+  .agent-card {
+    width: 140px;
+    padding: 12px;
+  }
+
+  .agent-card__avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .agent-card__name {
+    font-size: 13px;
+  }
+
+  .agent-card__role {
+    font-size: 10px;
+  }
+
+  .timeline-controls {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .play-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .event-panel {
+    padding: 12px 16px;
+    max-height: 120px;
+  }
+
+  .event-item {
+    padding: 8px 12px;
+  }
+
+  .stats {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .agent-card {
+    width: 120px;
+    padding: 10px;
+  }
+
+  .timeline-controls {
+    flex-wrap: wrap;
+  }
+
+  .time-display {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    margin-top: 4px;
+  }
+}
